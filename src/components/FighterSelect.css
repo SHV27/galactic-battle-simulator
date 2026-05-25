@@ -1,0 +1,51 @@
+.fighter-select {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.fighter-select__label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: #64ffda;
+  text-transform: uppercase;
+}
+
+.fighter-select__dropdown {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.9rem;
+  background: #03060f;
+  color: #e0f7fa;
+  padding: 10px 12px;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  width: 100%;
+}
+
+.fighter-select--left .fighter-select__dropdown {
+  border: 1px solid #00e5ff66;
+  box-shadow: 0 0 8px #00e5ff22;
+}
+
+.fighter-select--left .fighter-select__dropdown:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 14px #00e5ff55;
+}
+
+.fighter-select--right .fighter-select__dropdown {
+  border: 1px solid #ff6f0066;
+  box-shadow: 0 0 8px #ff6f0022;
+}
+
+.fighter-select--right .fighter-select__dropdown:focus {
+  border-color: #ff6f00;
+  box-shadow: 0 0 14px #ff6f0055;
+}
+
+.fighter-select__dropdown option {
+  background: #050d1a;
+  color: #e0f7fa;
+}

@@ -1,0 +1,39 @@
+.mode-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.mode-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 10px 22px;
+  background: transparent;
+  border: 1px solid #00e5ff44;
+  color: #00e5ff88;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.mode-btn:hover {
+  border-color: #00e5ff;
+  color: #00e5ff;
+  box-shadow: 0 0 10px #00e5ff44;
+}
+
+.mode-btn.active {
+  border-color: #00e5ff;
+  color: #00e5ff;
+  box-shadow: 0 0 16px #00e5ff66, inset 0 0 8px #00e5ff22;
+  text-shadow: 0 0 8px #00e5ff;
+}
+
+.mode-divider {
+  color: #00e5ff44;
+  font-family: 'Orbitron', sans-serif;
+}

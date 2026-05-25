@@ -1,0 +1,145 @@
+.fighter-card {
+  border: 1px solid transparent;
+  padding: 20px;
+  background: #060e1e;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  min-height: 260px;
+  transition: box-shadow 0.3s ease;
+}
+
+.fighter-card--left {
+  border-color: #00e5ff66;
+  box-shadow: 0 0 12px #00e5ff22;
+}
+
+.fighter-card--right {
+  border-color: #ff6f0066;
+  box-shadow: 0 0 12px #ff6f0022;
+}
+
+.fighter-card--active.fighter-card--left {
+  animation: pulseLeft 1.5s ease-in-out infinite;
+}
+
+.fighter-card--active.fighter-card--right {
+  animation: pulseRight 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseLeft {
+  0%, 100% { box-shadow: 0 0 12px #00e5ff22; }
+  50% { box-shadow: 0 0 28px #00e5ff88; }
+}
+
+@keyframes pulseRight {
+  0%, 100% { box-shadow: 0 0 12px #ff6f0022; }
+  50% { box-shadow: 0 0 28px #ff6f0088; }
+}
+
+.fighter-card--dead {
+  animation: glitch 0.3s steps(2) 3 !important;
+  opacity: 0.7;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0, 0); filter: hue-rotate(0deg); }
+  25% { transform: translate(-3px, 1px); filter: hue-rotate(90deg); }
+  50% { transform: translate(3px, -1px); filter: hue-rotate(180deg); }
+  75% { transform: translate(-2px, 2px); filter: hue-rotate(270deg); }
+  100% { transform: translate(0, 0); filter: hue-rotate(0deg); }
+}
+
+.fighter-card--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.3;
+}
+
+.fighter-card__placeholder {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: #64ffda;
+}
+
+.fighter-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fighter-card__name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e0f7fa;
+  text-shadow: 0 0 10px #00e5ff88;
+  line-height: 1.3;
+}
+
+.fighter-card__score {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border: 1px solid #64ffda66;
+  color: #64ffda;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fighter-card__stats {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fighter-card__stats tr {
+  border-bottom: 1px solid #ffffff08;
+}
+
+.stat-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: #64ffda88;
+  letter-spacing: 0.08em;
+  padding: 4px 0;
+  width: 40%;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  color: #b0bec5;
+  padding: 4px 0;
+}
+
+.fighter-card__hp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hp-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: #64ffda;
+  letter-spacing: 0.08em;
+}
+
+.hp-bar-track {
+  width: 100%;
+  height: 10px;
+  background: #0a1628;
+  border: 1px solid #ffffff11;
+  overflow: hidden;
+}
+
+.hp-bar-fill {
+  height: 100%;
+}

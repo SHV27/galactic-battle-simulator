@@ -1,0 +1,70 @@
+.battle-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.engage-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  padding: 16px 48px;
+  background: transparent;
+  border: 2px solid #ff6f00;
+  color: #ff6f00;
+  cursor: pointer;
+  text-transform: uppercase;
+  position: relative;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 18px #ff6f0044;
+}
+
+.engage-btn--idle {
+  animation: engagePulse 2s ease-in-out infinite;
+}
+
+@keyframes engagePulse {
+  0%, 100% { box-shadow: 0 0 18px #ff6f0044; }
+  50% { box-shadow: 0 0 36px #ff6f00aa; text-shadow: 0 0 12px #ff6f00; }
+}
+
+.engage-btn--done {
+  animation: engagePulse 2s ease-in-out infinite;
+}
+
+.engage-btn:hover:not(:disabled) {
+  background: #ff6f0022;
+  box-shadow: 0 0 30px #ff6f0088;
+  text-shadow: 0 0 10px #ff6f00;
+}
+
+.engage-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  animation: none;
+  box-shadow: none;
+}
+
+.engage-btn--loading,
+.engage-btn--active {
+  border-color: #00e5ff;
+  color: #00e5ff;
+  box-shadow: 0 0 18px #00e5ff44;
+  animation: activePulse 0.8s ease-in-out infinite;
+}
+
+@keyframes activePulse {
+  0%, 100% { box-shadow: 0 0 18px #00e5ff44; }
+  50% { box-shadow: 0 0 36px #00e5ffaa; }
+}
+
+.arena-hint {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  color: #64ffda55;
+  letter-spacing: 0.06em;
+  margin: 0;
+}

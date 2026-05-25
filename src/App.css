@@ -1,0 +1,215 @@
+/* ── Global Layout ── */
+.app {
+  position: relative;
+  min-height: 100vh;
+  background: #03060f;
+  overflow-x: hidden;
+}
+
+.app-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ── Starfield ── */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, #ffffff88 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 40%, #ffffff66 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 70%, #ffffff55 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 25%, #ffffffaa 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 55%, #ffffff88 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 10%, #ffffff66 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 80%, #ffffff44 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 85%, #ffffff77 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 90%, #ffffff55 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 35% 5%, #ffffffbb 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 35%, #ffffff66 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 60%, #ffffff44 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 50%, #ffffff88 0%, transparent 100%),
+    radial-gradient(1px 1px at 95% 45%, #ffffff55 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 20% 65%, #ffffffaa 0%, transparent 100%);
+}
+
+/* ── Scanlines ── */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 229, 255, 0.015) 2px,
+    rgba(0, 229, 255, 0.015) 4px
+  );
+  pointer-events: none;
+}
+
+/* ── Header ── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid #00e5ff22;
+}
+
+.header-bracket {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  color: #00e5ff44;
+}
+
+.header-center {
+  text-align: center;
+}
+
+.app-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1rem, 4vw, 1.8rem);
+  font-weight: 900;
+  color: #e0f7fa;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 20px #00e5ff66;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.app-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: #00e5ff55;
+  letter-spacing: 0.15em;
+  margin: 6px 0 0;
+}
+
+/* ── Fighters Row ── */
+.fighters-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 8px;
+}
+
+.fighter-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 56px;
+}
+
+.vs-divider span {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #64ffda44;
+  text-shadow: 0 0 12px #64ffda44;
+  letter-spacing: 0.1em;
+}
+
+/* ── Loading ── */
+.app-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #03060f;
+  gap: 20px;
+}
+
+.spinner {
+  width: 52px;
+  height: 52px;
+  border: 3px solid #00e5ff22;
+  border-top-color: #00e5ff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  color: #00e5ff88;
+  letter-spacing: 0.2em;
+  animation: blink 1.4s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── Error ── */
+.app-error {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #03060f;
+  gap: 16px;
+}
+
+.error-text {
+  font-family: 'Share Tech Mono', monospace;
+  color: #ff6f00;
+  font-size: 0.9rem;
+}
+
+.retry-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  padding: 10px 22px;
+  background: transparent;
+  border: 1px solid #ff6f00;
+  color: #ff6f00;
+  cursor: pointer;
+}
+
+.retry-btn:hover {
+  background: #ff6f0022;
+  box-shadow: 0 0 12px #ff6f0066;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .fighters-row {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+
+  .vs-divider {
+    padding-top: 0;
+    order: 2;
+  }
+
+  .fighter-col:first-child {
+    order: 1;
+  }
+
+  .fighter-col:last-child {
+    order: 3;
+  }
+}
